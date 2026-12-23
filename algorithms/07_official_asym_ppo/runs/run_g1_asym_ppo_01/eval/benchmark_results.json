@@ -1,0 +1,57 @@
+{
+  "algo_id": "07_official_asym_ppo",
+  "run_id": "run_g1_asym_ppo_01",
+  "robot": "unitree_g1_12dof",
+  "protocol": "g1_asym_ppo_188d_100trials_3seeds",
+  "trials_per_seed": 100,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cfr_pct": "99.67 ± 0.47",
+  "survival_sec": "3.994 ± 0.008",
+  "vel_rmse": "0.350 ± 0.002",
+  "torque_smoothness": "23.33 ± 0.37",
+  "final_pelvis_height": 0.7888,
+  "asym_ppo_onnx": {
+    "cfr_pct_mean": 99.6667,
+    "cfr_pct_std": 0.4714,
+    "survival_sec_mean": 3.9943,
+    "survival_sec_std": 0.008,
+    "vel_rmse_mean": 0.3496,
+    "vel_rmse_std": 0.0019,
+    "torque_smoothness_mean": 23.3332,
+    "torque_smoothness_std": 0.3743,
+    "final_pelvis_height_mean": 0.7888,
+    "final_pelvis_height_std": 0.0015
+  },
+  "harsh_sim2real_benchmark": {
+    "asym_ppo_no_guard": {
+      "cfr_pct_mean": 87.6667,
+      "cfr_pct_std": 0.4714,
+      "survival_sec_mean": 3.8287,
+      "survival_sec_std": 0.008,
+      "vel_rmse_mean": 0.4662,
+      "vel_rmse_std": 0.0014,
+      "torque_smoothness_mean": 23.102,
+      "torque_smoothness_std": 0.3087,
+      "final_pelvis_height_mean": 0.7455,
+      "final_pelvis_height_std": 0.0024,
+      "title": "07 非对称 PPO (无C++护盾)"
+    },
+    "asym_ppo_with_cpp_guard": {
+      "cfr_pct_mean": 86.6667,
+      "cfr_pct_std": 2.0548,
+      "survival_sec_mean": 3.8051,
+      "survival_sec_std": 0.04,
+      "vel_rmse_mean": 0.4838,
+      "vel_rmse_std": 0.0237,
+      "torque_smoothness_mean": 23.2965,
+      "torque_smoothness_std": 0.7707,
+      "final_pelvis_height_mean": 0.7421,
+      "final_pelvis_height_std": 0.0077,
+      "title": "07 非对称 PPO + C++17 实时安全保护环"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "algo_id": "08_extreme_terrain_parkour",
+  "run_id": "run_parkour_asym_ppo",
+  "robot": "unitree_g1_12dof",
+  "protocol": "parkour_stairs_stones_30trials_3seeds",
+  "trials_per_seed": 30,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cfr_pct": "35.56 ± 0.00",
+  "survival_sec": "5.004 ± 0.000",
+  "vel_rmse": "-",
+  "final_pelvis_height": 0.78,
+  "tracks": {
+    "stairs": {
+      "cfr_pct_mean": 67.7778,
+      "cfr_pct_std": 5.6656,
+      "pass_2m_pct_mean": 96.6667,
+      "pass_2m_pct_std": 4.714,
+      "pass_3m5_pct_mean": 90.0,
+      "pass_3m5_pct_std": 5.4433,
+      "max_x_mean_mean": 4.927,
+      "max_x_mean_std": 0.2239,
+      "survival_sec_mean": 7.2711,
+      "survival_sec_std": 0.3508,
+      "torque_smoothness_mean": 35.8281,
+      "torque_smoothness_std": 0.5173
+    },
+    "stepping_stones": {
+      "cfr_pct_mean": 3.3333,
+      "cfr_pct_std": 2.7217,
+      "pass_2m_pct_mean": 22.2222,
+      "pass_2m_pct_std": 4.1574,
+      "pass_3m5_pct_mean": 6.6667,
+      "pass_3m5_pct_std": 2.7217,
+      "max_x_mean_mean": 1.8504,
+      "max_x_mean_std": 0.194,
+      "survival_sec_mean": 2.7367,
+      "survival_sec_std": 0.2051,
+      "torque_smoothness_mean": 32.4354,
+      "torque_smoothness_std": 1.0229
+    }
+  }
+}

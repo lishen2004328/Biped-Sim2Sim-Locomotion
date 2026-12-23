@@ -1,0 +1,31 @@
+algorithm:
+  name: "04_booster_t1_distill"
+  display_name: "04_booster_t1_distill｜Booster T1 12-DoF 官方资产 + 非对称特权蒸馏"
+  short_diff: "接入Booster T1官方12-DoF URDF资产 + 47维零特权非对称蒸馏 + 周期步态相位奖 + 强域随机化"
+  robot_asset: "src/assets/booster_t1/T1_locomotion.urdf"
+  mujoco_asset: "src/assets/booster_t1/T1_locomotion.xml"
+  pretrained_from: null
+  auto_resume: true
+
+dimensions:
+  num_actions: 12
+  student_obs_dim: 47
+  privileged_obs_dim: 27
+  teacher_obs_dim: 74
+
+hyperparameters:
+  learning_rate: 0.001
+  num_envs: 512
+  teacher_iters: 500
+  student_iters: 250
+  gait_period_sec: 0.8
+  gait_reward_weight: 0.5
+  action_rate_weight: -0.008
+  dof_acc_weight: -1.5e-7
+  dof_torques_weight: -3.0e-6
+
+domain_randomization:
+  static_friction_range: [0.45, 1.30]
+  dynamic_friction_range: [0.40, 1.20]
+  trunk_mass_add_kg: [-1.0, 2.5]
+  push_vel_xy_mps: 0.65

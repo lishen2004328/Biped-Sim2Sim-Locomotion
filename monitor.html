@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biped Sim2Sim 科研监控大屏</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #0f172a, #090d16 70%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .title { font-size: 20px; font-weight: 700; color: #f8fafc; letter-spacing: 0.02em; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .pill {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .layout {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
+    .sidebar { display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      margin-right: 6px;
+      font-weight: 700;
+    }
+    .item-list { display: flex; flex-direction: column; gap: 7px; max-height: 310px; overflow-y: auto; }
+    .algo-item, .run-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .algo-item:hover, .run-item:hover { border-color: #475569; }
+    .algo-item.active { border-color: var(--violet); background: rgba(167, 139, 250, 0.12); }
+    .run-item.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    .item-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; gap: 6px; }
+    .item-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .badge.live { background: rgba(251, 191, 36, 0.22); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.45); }
+    .badge.info { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+    .badge.violet { background: rgba(167, 139, 250, 0.18); color: var(--violet); }
+    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 720px) { .charts { grid-template-columns: 1fr; } }
+    .chart-box {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .chart-title { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .chart-axis { font-size: 10px; color: #64748b; display: flex; justify-content: space-between; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    svg { width: 100%; height: 130px; display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    th { color: var(--muted); font-weight: 600; }
+    .diff-box {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .tab-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
+    .tab-btn {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    label.toggle { font-size: 11px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 5px; user-select: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="title">Biped Sim2Sim Workspace · 双足抗扰与迁移监控大屏</div>
+      <div class="sub">【层级结构】左侧先选「算法实验舱」，再选该舱下具体「实验版本 (Run)」；右侧查看抗跌倒成功率演进曲线与实时训练走势</div>
+    </div>
+    <div class="pill" id="heartbeat">Port -- | 刷新中...</div>
+  </div>
+
+  <div class="grid-kpi" id="kpis"></div>
+
+  <div class="layout">
+    <!-- 左栏：算法舱 与 Run 彻底分层展示 -->
+    <div class="sidebar">
+      <div class="card">
+        <h2><span><span class="step-tag">STEP 1</span>选择算法实验舱 (Algo)</span><span id="algo-cnt" style="font-size:11px;color:var(--muted);font-weight:400;"></span></h2>
+        <div class="item-list" id="algo-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span><span class="step-tag">STEP 2</span>本舱实验版本 (Runs)</span>
+          <label class="toggle">
+            <input type="checkbox" id="show-smoke" /> 冒烟 (<span id="smoke-cnt">0</span>)
+          </label>
+        </h2>
+        <div id="algo-desc-banner" style="font-size:11px;color:var(--muted);margin-bottom:8px;"></div>
+        <div class="item-list" id="run-list"></div>
+      </div>
+    </div>
+
+    <!-- 右栏：成功率曲线对比 + 当前选中 Run 训练曲线 + 全量榜单 -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <h2><span>双足 Sim-to-Sim 抗跌倒成功率 (CFR %) 演进曲线</span><span style="font-size:11px;color:var(--muted);font-weight:400;">MuJoCo 100 Trials × 3 Seeds 盲测实绩</span></h2>
+        <div class="charts" id="cfr-curves" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="card">
+        <h2><span id="detail-title">请选择算法舱与 Run</span><span id="detail-time" style="color:var(--muted);font-size:12px;font-weight:400;"></span></h2>
+        <div id="detail-diff" class="diff-box">暂无改动说明</div>
+        <div class="tab-row" id="phase-tabs"></div>
+        <div class="charts" id="charts"></div>
+        <div id="eval-table"></div>
+      </div>
+
+      <div class="card">
+        <h2><span>全平台正式实验 100-Trials × 3 Seeds 抗跌倒排行榜 (CFR)</span></h2>
+        <div id="leaderboard"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALGO_META = {
+      '05_g1_12dof_aligned_distill': { zh: '宇树 G1 同源 12-DoF 蒸馏（主力旗舰）', order: 1 },
+      '04_booster_t1_distill': { zh: '加速进化 Booster T1 蒸馏（主力旗舰）', order: 2 },
+      '00_baseline_biped_ppo': { zh: 'G1 异构基础 PPO 基线 (123维含真值)', order: 3 },
+      '01_teacher_student_distill': { zh: 'G1 异构特权蒸馏消融 (122/488维)', order: 4 },
+      '02_mpc_baseline': { zh: '经典控制基线：50Hz OSQP QP-MPC', order: 5 },
+      '03_rllib_ppo_compare': { zh: '框架吞吐对照：Ray RLlib CPU PPO', order: 6 }
+    };
+
+    let rawData = null;
+    let selectedAlgoId = null;
+    let selectedRunId = null;
+    let selectedPhase = 'auto';
+
+    document.getElementById('show-smoke').addEventListener('change', () => {
+      if (rawData) renderDashboard(rawData);
+    });
+
+    function buildLineSvg(values, color, clipHighPercentile = false, fixedRange = null) {
+      if (!values || values.length < 2) {
+        return `<div style="height:130px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">该曲线需至少 2 个采样点</div>`;
+      }
+      const w = 340, h = 130, padX = 12, padY = 12;
+      let min = fixedRange ? fixedRange[0] : Math.min(...values);
+      let max = fixedRange ? fixedRange[1] : Math.max(...values);
+      if (!fixedRange && clipHighPercentile && values.length >= 10) {
+        const sorted = [...values].sort((a, b) => a - b);
+        const p95 = sorted[Math.floor(sorted.length * 0.95)];
+        if (max > p95 * 3 && p95 > 0) max = p95 * 1.35;
+      }
+      const span = Math.max(1e-6, max - min);
+      const pts = values.map((v, i) => {
+        const x = padX + (i / (values.length - 1)) * (w - padX * 2);
+        const clamped = Math.min(max, Math.max(min, v));
+        const y = h - padY - ((clamped - min) / span) * (h - padY * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      return `
+        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+          <line x1="0" y1="${h - padY}" x2="${w}" y2="${h - padY}" stroke="#1e293b" stroke-width="1" />
+          <polyline fill="none" stroke="${color}" stroke-width="2.2" points="${pts}" />
+        </svg>`;
+    }
+
+    function buildAnnotatedCurve(points, color) {
+      if (!points || points.length === 0) {
+        return `<div style="height:130px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">本算法舱暂无盲测 CFR 记录</div>`;
+      }
+      const w = 380, h = 130, padX = 36, padTop = 22, padBot = 24;
+      const ys = points.map(p => p.cfr);
+      const xs = points.map((_, i) => points.length === 1 ? w / 2 : padX + (i / (points.length - 1)) * (w - padX * 2));
+      const coordY = y => h - padBot - (Math.min(100, Math.max(0, y)) / 100.0) * (h - padTop - padBot);
+      const poly = points.map((p, i) => `${xs[i].toFixed(1)},${coordY(p.cfr).toFixed(1)}`).join(' ');
+      const circles = points.map((p, i) => {
+        const x = xs[i], y = coordY(p.cfr);
+        const anchor = i === 0 && points.length > 1 ? 'start' : (i === points.length - 1 && points.length > 1 ? 'end' : 'middle');
+        return `
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${color}" stroke="#0b1222" stroke-width="1.5" />
+          <text x="${x.toFixed(1)}" y="${(y - 8).toFixed(1)}" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="${anchor}">${p.cfr.toFixed(1)}%</text>
+          <text x="${x.toFixed(1)}" y="${h - 6}" fill="#94a3b8" font-size="9.5" text-anchor="${anchor}">${p.label}</text>`;
+      }).join('');
+      return `
+        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+          <line x1="${padX - 10}" y1="${coordY(0)}" x2="${w - padX + 10}" y2="${coordY(0)}" stroke="#1e293b" stroke-width="1" />
+          <line x1="${padX - 10}" y1="${coordY(50)}" x2="${w - padX + 10}" y2="${coordY(50)}" stroke="#1e293b" stroke-dasharray="3 3" stroke-width="1" />
+          <line x1="${padX - 10}" y1="${coordY(100)}" x2="${w - padX + 10}" y2="${coordY(100)}" stroke="#1e293b" stroke-dasharray="3 3" stroke-width="1" />
+          ${points.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="2.4" points="${poly}" />` : ''}
+          ${circles}
+        </svg>`;
+    }
+
+    function renderCfrCurves(algoObj, allAlgos) {
+      const box = document.getElementById('cfr-curves');
+      // 左图：当前选中算法舱内各版本 Run 的 CFR 演进（按迭代版本自然序）
+      const algoPts = (algoObj?.runs || [])
+        .filter(r => !r.run_id.toLowerCase().includes('smoke') && r.eval && r.eval.cfr_pct)
+        .sort((a, b) => (a.csv_mtime || 0) - (b.csv_mtime || 0))
+        .map(r => ({
+          label: r.run_id.replace('run_', ''),
+          cfr: parseFloat(r.eval.cfr_pct)
+        }));
+
+      // 右图：全平台六大技术路线横向突破轨迹 (MPC -> 异构单帧 -> 异构4帧 -> 基线 -> T1 -> G1同源)
+      const findBest = (id) => {
+        const a = allAlgos.find(x => x.algo_id === id);
+        if (!a) return 0;
+        const vals = a.runs.filter(r => !r.is_smoke && r.eval?.cfr_pct).map(r => parseFloat(r.eval.cfr_pct));
+        return vals.length ? Math.max(...vals) : 0;
+      };
+      const macroPts = [
+        { label: '02 QP-MPC', cfr: findBest('02_mpc_baseline') },
+        { label: '01 异构蒸馏', cfr: findBest('01_teacher_student_distill') },
+        { label: '00 基础PPO', cfr: findBest('00_baseline_biped_ppo') },
+        { label: '04 T1同源', cfr: findBest('04_booster_t1_distill') },
+        { label: '05 G1同源', cfr: findBest('05_g1_12dof_aligned_distill') }
+      ];
+
+      const latestAlgoCfr = algoPts.length ? `${algoPts[algoPts.length - 1].cfr.toFixed(1)}%` : '--';
+      box.innerHTML = `
+        <div class="chart-box">
+          <div class="chart-title"><span>本舱版本抗跌倒成功率 (CFR) 曲线 · ${algoObj?.algo_id || ''}</span><b style="color:#34d399">${latestAlgoCfr}</b></div>
+          ${buildAnnotatedCurve(algoPts, '#34d399')}
+          <div class="chart-axis"><span>按时间/迭代版本演进 (0% ~ 100%)</span><span>共 ${algoPts.length} 个已盲测版本</span></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title"><span>全平台技术路线 CFR 突破曲线 (02 → 05)</span><b style="color:#38bdf8">${Math.max(...macroPts.map(p => p.cfr)).toFixed(1)}%</b></div>
+          ${buildAnnotatedCurve(macroPts, '#38bdf8')}
+          <div class="chart-axis"><span>从经典MPC(0%)到同源特权蒸馏(99.3%)</span><span>Pure-PD基线均为 0.0%</span></div>
+        </div>`;
+    }
+
+    function renderTrainingCharts(metrics) {
+      const box = document.getElementById('charts');
+      const iters = (metrics || []).map(r => r.iter).filter(Boolean);
+      const iterSpan = iters.length ? `iter ${iters[0]} → ${iters[iters.length - 1]}` : '--';
+
+      const survVals = (metrics || []).map(r => {
+        const len = parseFloat(r['mean_ep_len']);
+        return Number.isNaN(len) ? NaN : Math.min(100.0, Math.max(0.0, (len / 1000.0) * 100.0));
+      }).filter(v => !Number.isNaN(v));
+
+      const defs = [
+        { key: '_surv_pct', customVals: survVals, label: '训练回合安全存活率 (%) [EpLen/1000]', color: '#34d399', fixed: [0, 100], clip: false, suffix: '%' },
+        { key: 'mean_reward', label: 'Mean Reward (累计步态与追速奖励)', color: '#38bdf8', fixed: null, clip: false, suffix: '' },
+        { key: 'primary_loss', label: '策略 / 蒸馏 Loss', color: '#fb7185', fixed: null, clip: false, suffix: '' },
+        { key: 'fps', label: '采样吞吐率 (steps/s)', color: '#fbbf24', fixed: null, clip: true, suffix: '' }
+      ];
+
+      box.innerHTML = defs.map(d => {
+        const vals = d.customVals || (metrics || []).map(r => parseFloat(r[d.key])).filter(v => !Number.isNaN(v));
+        const latest = vals.length ? `${vals[vals.length - 1].toFixed(2)}${d.suffix}` : '--';
+        const normalVals = d.clip && vals.length >= 10 ? vals.filter(v => v <= 100000) : vals;
+        const lo = d.fixed ? d.fixed[0] : (normalVals.length ? Math.min(...normalVals) : 0);
+        const hi = d.fixed ? d.fixed[1] : (normalVals.length ? Math.max(...normalVals) : 0);
+        const rangeTxt = vals.length ? `min ${lo.toFixed(1)} / max ${hi.toFixed(1)}${d.suffix}` : '--';
+        return `
+          <div class="chart-box">
+            <div class="chart-title"><span>${d.label}</span><b style="color:${d.color}">${latest}</b></div>
+            ${buildLineSvg(vals, d.color, d.clip, d.fixed)}
+            <div class="chart-axis"><span>${rangeTxt}</span><span>${iterSpan}</span></div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderLeaderboard(algos) {
+      const evalRuns = [];
+      for (const a of algos) {
+        for (const r of a.runs) {
+          if (!r.is_smoke && r.eval && r.eval.cfr_pct) {
+            evalRuns.push({ ...r, algo_id: a.algo_id });
+          }
+        }
+      }
+      evalRuns.sort((a, b) => parseFloat(b.eval.cfr_pct) - parseFloat(a.eval.cfr_pct));
+      const rows = evalRuns.map((r, idx) => {
+        const zh = ALGO_META[r.algo_id]?.zh || r.algo_id;
+        return `
+          <tr>
+            <td>#${idx + 1}</td>
+            <td><div><b>${r.algo_id}</b></div><div style="font-size:10px;color:var(--muted);">${zh}</div></td>
+            <td><b>${r.run_id}</b></td>
+            <td style="color:var(--emerald);font-weight:700;">${r.eval.cfr_pct}%</td>
+            <td>${r.eval.survival_sec ?? '--'}s</td>
+            <td>${r.eval.vel_rmse ?? '--'}</td>
+            <td>${r.eval.torque_smoothness ?? '--'}</td>
+          </tr>`;
+      }).join('');
+      document.getElementById('leaderboard').innerHTML = `
+        <table>
+          <thead><tr><th>排名</th><th>所属算法舱</th><th>Run ID</th><th>CFR</th><th>存活时长</th><th>VelRMSE</th><th>扭矩平滑</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="7">暂无正式盲测数据</td></tr>'}</tbody>
+        </table>`;
+    }
+
+    function renderDashboard(data) {
+      rawData = data;
+      const showSmoke = document.getElementById('show-smoke').checked;
+      const algos = [...(data.algorithms || [])].sort((a, b) => (ALGO_META[a.algo_id]?.order ?? 99) - (ALGO_META[b.algo_id]?.order ?? 99));
+
+      let totalOfficial = 0, totalEvaluated = 0, totalSmoke = 0, bestCfr = 0, liveRun = null, liveAlgoId = null;
+      for (const a of algos) {
+        for (const r of a.runs) {
+          if (r.is_smoke) { totalSmoke++; continue; }
+          totalOfficial++;
+          if (r.eval?.cfr_pct) {
+            totalEvaluated++;
+            bestCfr = Math.max(bestCfr, parseFloat(r.eval.cfr_pct) || 0);
+          }
+          if (r.is_live) { liveRun = r; liveAlgoId = a.algo_id; }
+        }
+      }
+      document.getElementById('smoke-cnt').innerText = String(totalSmoke);
+      document.getElementById('algo-cnt').innerText = `${algos.length} 个`;
+
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">算法实验舱</div><div class="kpi-val">${algos.length} <span style="font-size:12px;color:var(--muted);font-weight:400;">条技术路线</span></div></div>
+        <div class="kpi"><div class="kpi-label">正式实验 Run</div><div class="kpi-val">${totalEvaluated} / ${totalOfficial} <span style="font-size:12px;color:var(--muted);font-weight:400;">已盲测</span></div></div>
+        <div class="kpi"><div class="kpi-label">最高 Sim2Sim CFR</div><div class="kpi-val" style="color:var(--emerald);">${bestCfr.toFixed(2)}%</div></div>
+        <div class="kpi"><div class="kpi-label">${liveRun ? 'LIVE 实时训练中' : 'RSL-RL vs RLlib 吞吐'}</div><div class="kpi-val" style="font-size:16px;color:var(--amber);">${liveRun ? `${liveAlgoId} / ${liveRun.run_id}` : '~7,958 vs 1,387 steps/s'}</div></div>`;
+
+      // 如果还没选过算法舱，优先选中正在 LIVE 训练的算法舱，其次选 G1 旗舰舱
+      if (!selectedAlgoId || !algos.some(a => a.algo_id === selectedAlgoId)) {
+        selectedAlgoId = liveAlgoId || algos[0]?.algo_id || null;
+      }
+
+      // 渲染 STEP 1：算法舱列表
+      const algoListEl = document.getElementById('algo-list');
+      algoListEl.innerHTML = algos.map(a => {
+        const offRuns = a.runs.filter(r => !r.is_smoke);
+        const hasLive = offRuns.some(r => r.is_live);
+        const cfrs = offRuns.filter(r => r.eval?.cfr_pct).map(r => parseFloat(r.eval.cfr_pct));
+        const maxCfr = cfrs.length ? Math.max(...cfrs) : null;
+        const badge = hasLive
+          ? `<span class="badge live">LIVE 训练中</span>`
+          : (maxCfr !== null ? `<span class="badge">最高 ${maxCfr.toFixed(1)}%</span>` : `<span class="badge violet">${offRuns.length} Run</span>`);
+        const zh = ALGO_META[a.algo_id]?.zh || a.algo_id;
+        return `
+          <div class="algo-item ${a.algo_id === selectedAlgoId ? 'active' : ''}" data-algo="${a.algo_id}">
+            <div class="item-head"><span>${a.algo_id}</span>${badge}</div>
+            <div class="item-sub">${zh} · ${offRuns.length} 个正式实验</div>
+          </div>`;
+      }).join('');
+
+      algoListEl.querySelectorAll('.algo-item').forEach(el => {
+        el.onclick = () => {
+          selectedAlgoId = el.dataset.algo;
+          selectedRunId = null;
+          selectedPhase = 'auto';
+          renderDashboard(rawData);
+        };
+      });
+
+      // 渲染 STEP 2：仅属于当前算法舱的 Runs
+      const curAlgo = algos.find(a => a.algo_id === selectedAlgoId) || algos[0];
+      const curRuns = (curAlgo?.runs || [])
+        .filter(r => showSmoke || !r.is_smoke)
+        .sort((a, b) => {
+          if (a.is_live !== b.is_live) return a.is_live ? -1 : 1;
+          return (b.csv_mtime || 0) - (a.csv_mtime || 0);
+        });
+
+      document.getElementById('algo-desc-banner').innerText =
+        `当前属于「${curAlgo?.algo_id} (${ALGO_META[curAlgo?.algo_id]?.zh || ''})」的 ${curRuns.length} 个版本：`;
+
+      if (!selectedRunId || !curRuns.some(r => r.run_id === selectedRunId)) {
+        selectedRunId = curRuns[0]?.run_id || null;
+      }
+
+      const runListEl = document.getElementById('run-list');
+      runListEl.innerHTML = curRuns.map(r => {
+        const curLen = (r.student_metrics?.length || r.teacher_metrics?.length || 0);
+        let badge = '';
+        if (r.is_live) badge = `<span class="badge live">LIVE · ${curLen} 轮</span>`;
+        else if (r.eval?.cfr_pct) badge = `<span class="badge">${parseFloat(r.eval.cfr_pct).toFixed(1)}% CFR</span>`;
+        else badge = `<span class="badge info">${curLen} 轮</span>`;
+        const shortNote = r.meta?.short_diff || (r.is_live ? '实时训练中...' : (r.is_smoke ? '冒烟调试' : '基准运行'));
+        return `
+          <div class="run-item ${r.run_id === selectedRunId ? 'active' : ''}" data-run="${r.run_id}">
+            <div class="item-head"><span>${r.run_id}</span>${badge}</div>
+            <div class="item-sub">${shortNote.slice(0, 48)}${shortNote.length > 48 ? '...' : ''}</div>
+          </div>`;
+      }).join('');
+
+      runListEl.querySelectorAll('.run-item').forEach(el => {
+        el.onclick = () => {
+          selectedRunId = el.dataset.run;
+          selectedPhase = 'auto';
+          renderDashboard(rawData);
+        };
+      });
+
+      // 渲染右侧 CFR 演进图 + Run 详情 + 全量榜单
+      renderCfrCurves(curAlgo, algos);
+      const curRun = curRuns.find(r => r.run_id === selectedRunId) || curRuns[0];
+      if (curRun) {
+        document.getElementById('detail-title').innerText = `实验详情：${curAlgo.algo_id}  ▶  ${curRun.run_id}`;
+        const mtimeStr = curRun.csv_mtime ? `最后更新: ${new Date(curRun.csv_mtime * 1000).toLocaleTimeString()}` : '暂无训练日志';
+        document.getElementById('detail-time').innerText = `${curRun.active_phase} · ${mtimeStr}`;
+
+        const diffText = curRun.meta?.short_diff || curRun.meta?.display_name || (curRun.is_live ? '正在进行 Phase 1 Teacher PPO / Phase 2 Student 蒸馏，完成后写入完整 run_meta.json' : '未标注');
+        const extraSpecs = [];
+        if (curRun.meta?.student_obs_dim) extraSpecs.push(`Obs=${curRun.meta.student_obs_dim}D`);
+        if (curRun.meta?.onnx_max_diff !== undefined) extraSpecs.push(`ONNX误差=${Number(curRun.meta.onnx_max_diff).toExponential(2)}`);
+        if (curRun.meta?.mean_fps) extraSpecs.push(`Ray均速=${curRun.meta.mean_fps} steps/s (峰值 ${curRun.meta.peak_fps})`);
+        if (curRun.meta?.solver_stats) {
+          const ss = curRun.meta.solver_stats;
+          extraSpecs.push(`OSQP均值=${ss.mean_solve_ms}ms / P95=${ss.p95_solve_ms}ms / 失败=${ss.qp_fail_count}/${ss.total_steps}`);
+        }
+        document.getElementById('detail-diff').innerHTML =
+          `<b>核心改动</b>：${diffText}` + (extraSpecs.length ? `<br/><span style="color:#94a3b8;">技术规格：${extraSpecs.join(' · ')}</span>` : '');
+
+        const hasStu = (curRun.student_metrics || []).length > 0;
+        const hasTea = (curRun.teacher_metrics || []).length > 0;
+        let usePhase = selectedPhase;
+        if (usePhase === 'auto' || (usePhase === 'student' && !hasStu) || (usePhase === 'teacher' && !hasTea)) {
+          usePhase = hasStu ? 'student' : (hasTea ? 'teacher' : 'none');
+        }
+        const tabBox = document.getElementById('phase-tabs');
+        const tabs = [];
+        if (hasStu) tabs.push(`<button class="tab-btn ${usePhase === 'student' ? 'active' : ''}" data-phase="student">Student / 主曲线 (${curRun.student_metrics.length} 轮)</button>`);
+        if (hasTea) tabs.push(`<button class="tab-btn ${usePhase === 'teacher' ? 'active' : ''}" data-phase="teacher">Teacher PPO 预训曲线 (${curRun.teacher_metrics.length} 轮)</button>`);
+        tabBox.innerHTML = tabs.join('');
+        tabBox.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.onclick = () => { selectedPhase = btn.dataset.phase; renderDashboard(rawData); };
+        });
+
+        const metricsToShow = usePhase === 'teacher' ? curRun.teacher_metrics : (usePhase === 'student' ? curRun.student_metrics : []);
+        renderTrainingCharts(metricsToShow);
+
+        const ev = curRun.eval || {};
+        document.getElementById('eval-table').innerHTML = ev.cfr_pct
+          ? `<table><thead><tr><th>盲测协议</th><th>CFR (%)</th><th>平均存活</th><th>速度误差</th><th>扭矩平滑</th></tr></thead>
+             <tbody><tr><td>${ev.protocol || '--'}</td><td style="color:var(--emerald);font-weight:700;">${ev.cfr_pct}%</td>
+             <td>${ev.survival_sec}s</td><td>${ev.vel_rmse}</td><td>${ev.torque_smoothness}</td></tr></tbody></table>`
+          : `<div style="font-size:12px;color:var(--muted);">该 Run 尚未生成 100-Trials 盲测报告（${curRun.is_live ? '训练正在进行中，结束后立即运行盲测' : '纯吞吐基准或未评测'}）。</div>`;
+      }
+
+      renderLeaderboard(algos);
+    }
+
+    async function refresh() {
+      try {
+        const res = await fetch('/api/snapshot');
+        const data = await res.json();
+        document.getElementById('heartbeat').innerText = `Port ${data.port} | 实时轮询 (${new Date().toLocaleTimeString()})`;
+        renderDashboard(data);
+      } catch (e) {
+        document.getElementById('heartbeat').innerText = '连接断开: ' + e.message;
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 3000);
+  </script>
+</body>
+</html>

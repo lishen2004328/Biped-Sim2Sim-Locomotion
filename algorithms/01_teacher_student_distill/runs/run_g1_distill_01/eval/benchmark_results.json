@@ -1,0 +1,28 @@
+{
+  "algo_id": "01_teacher_student_distill",
+  "run_id": "run_g1_distill_01",
+  "protocol": "g1_student122_100trials_3seeds",
+  "trials_per_seed": 100,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cfr_pct": "17.00 ± 1.63",
+  "survival_sec": "2.078 ± 0.046",
+  "vel_rmse": "0.822 ± 0.002",
+  "torque_smoothness": "22.20 ± 0.86",
+  "final_pelvis_height": 0.479,
+  "student_distill_onnx": {
+    "cfr_pct_mean": 17.0,
+    "cfr_pct_std": 1.633,
+    "survival_sec_mean": 2.0777,
+    "survival_sec_std": 0.0464,
+    "vel_rmse_mean": 0.8219,
+    "vel_rmse_std": 0.0018,
+    "torque_smoothness_mean": 22.1975,
+    "torque_smoothness_std": 0.8571,
+    "final_pelvis_height_mean": 0.479,
+    "final_pelvis_height_std": 0.0051
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "algo_id": "04_booster_t1_distill",
+  "run_id": "run_t1_distill_v4",
+  "robot": "booster_t1_12dof",
+  "display_name": "run_t1_distill_v4｜Booster T1 非对称特权蒸馏 + 步态相位奖",
+  "short_diff": "v4自然对称人类步态：镜像髋膝参考轨(w=2.0)+踝偏置正则(-0.15)+防跳交替",
+  "num_envs": 512,
+  "teacher_iters": 500,
+  "student_iters": 250,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 2422.54,
+  "student_obs_dim": 188,
+  "action_dim": 12,
+  "action_scale": 0.25,
+  "teacher_ckpt": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/04_booster_t1_distill/runs/run_t1_distill_v4/teacher_checkpoints/model_499.pt",
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/04_booster_t1_distill/runs/run_t1_distill_v4/checkpoints/t1_student_policy.onnx",
+  "onnx_max_diff": 9.5367431640625e-07
+}

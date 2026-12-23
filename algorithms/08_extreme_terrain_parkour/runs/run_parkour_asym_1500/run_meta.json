@@ -1,0 +1,22 @@
+{
+  "algo_id": "08_extreme_terrain_parkour",
+  "run_id": "run_parkour_asym_1500",
+  "task": "parkour_straight",
+  "method": "asym_ppo",
+  "robot": "unitree_g1_12dof",
+  "display_name": "run_parkour_asym_1500｜G1 极限地形 (parkour_straight · asym_ppo)",
+  "short_diff": "单进程 1500 轮锁偏航非对称 PPO (MuJoCo 独立选优 ck1150 / L2 防偏航 / 212D)",
+  "d435i_offset_x": 0.55,
+  "num_envs": 512,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 3637.99,
+  "student_obs_dim": 212,
+  "priv_obs_dim": 239,
+  "action_dim": 12,
+  "action_scale": 0.25,
+  "gait_period": 0.6,
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/08_extreme_terrain_parkour/runs/run_parkour_asym_1500/checkpoints/g1_parkour_asym_ppo.onnx",
+  "onnx_max_diff": 1.430511474609375e-06,
+  "selected_ckpt": "model_1150.pt"
+}

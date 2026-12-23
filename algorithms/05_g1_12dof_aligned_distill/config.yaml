@@ -1,0 +1,10 @@
+algorithm:
+  id: 05_g1_12dof_aligned_distill
+  robot: unitree_g1_12dof
+  display_name: "05_g1_12dof_aligned_distill｜宇树 G1 同源 12-DoF 非对称蒸馏"
+  short_diff: "接入宇树官方同源g1_12dof.urdf↔xml双胞胎模型 + 88/139/50Nm真机力矩对齐 + 47维零特权蒸馏"
+  teacher_obs_dim: 74
+  student_obs_dim: 47
+  action_dim: 12
+  action_scale: 0.25
+  gait_period_sec: 0.8

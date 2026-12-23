@@ -1,0 +1,29 @@
+{
+  "algo_id": "02_mpc_baseline",
+  "run_id": "run_mpc_g1_01",
+  "task": "Unitree-G1-MuJoCo-QP-MPC",
+  "display_name": "run_mpc_g1_01｜Unitree G1 SRBD+OSQP 滚动时域 QP-MPC",
+  "short_diff": "经典控制基线：零训练 50Hz SRBD+OSQP 滚动时域 QP-MPC + Capture Point 落足点 + MuJoCo 雅可比力矩映射",
+  "control_freq_hz": 50,
+  "sim_dt": 0.0025,
+  "decimation": 8,
+  "horizon": 5,
+  "dt_mpc": 0.04,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "trials_per_seed": 100,
+  "status": "eval_passed",
+  "elapsed_sec": 51.26,
+  "obs_dim": 123,
+  "action_dim": 37,
+  "solver_stats": {
+    "mean_solve_ms": 0.6071,
+    "p95_solve_ms": 0.8632,
+    "max_solve_ms": 6.8271,
+    "qp_fail_count": 0,
+    "total_steps": 28215
+  }
+}

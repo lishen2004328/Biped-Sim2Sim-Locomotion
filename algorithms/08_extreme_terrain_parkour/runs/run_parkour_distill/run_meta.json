@@ -1,0 +1,19 @@
+{
+  "algo_id": "08_extreme_terrain_parkour",
+  "run_id": "run_parkour_distill",
+  "method": "distill",
+  "robot": "unitree_g1_12dof",
+  "display_name": "run_parkour_distill｜G1 爬高楼梯+梅花桩 (distill)",
+  "short_diff": "两阶段特权蒸馏 (Teacher 239D -> Student 212D 含 D435i) @ 高楼梯+梅花桩",
+  "num_envs": 512,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 1843.81,
+  "student_obs_dim": 212,
+  "priv_obs_dim": 239,
+  "action_dim": 12,
+  "action_scale": 0.25,
+  "gait_period": 0.6,
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/08_extreme_terrain_parkour/runs/run_parkour_distill/checkpoints/g1_parkour_distill.onnx",
+  "onnx_max_diff": 9.5367431640625e-07
+}

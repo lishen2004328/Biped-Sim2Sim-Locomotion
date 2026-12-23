@@ -1,0 +1,11 @@
+algorithm:
+  id: 08_extreme_terrain_parkour
+  robot: unitree_g1_12dof
+  display_name: "08_extreme_terrain_parkour｜高楼梯与梅花桩极限地形：非对称 PPO vs 特权蒸馏"
+  short_diff: "8x8 课程高楼梯(16cm)+深坑梅花桩(-35cm) + 模拟机载 D435i 24D前向深度栅格(212D部署输入) + MuJoCo 3D双赛道 Sim-to-Sim 对照"
+  deploy_obs_dim: 212
+  priv_obs_dim: 239
+  action_dim: 12
+  action_scale: 0.25
+  gait_period_sec: 0.6
+  default_total_iters: 800

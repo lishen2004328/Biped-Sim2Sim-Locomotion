@@ -1,0 +1,17 @@
+{
+  "algo_id": "01_teacher_student_distill",
+  "run_id": "run_g1_distill_hist4",
+  "display_name": "run_g1_distill_hist4｜非对称特权蒸馏 + 步态相位奖 + 平滑惩罚",
+  "short_diff": "G1对齐00基线稳态奖励与合理推力冲量(±0.35m/s) + 4帧term-major降噪历史(488维)深度DAgger蒸馏",
+  "num_envs": 512,
+  "teacher_iters": 500,
+  "student_iters": 300,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 2219.79,
+  "student_obs_dim": 488,
+  "action_dim": 37,
+  "teacher_ckpt": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/01_teacher_student_distill/runs/run_g1_distill_hist4/teacher_checkpoints/model_499.pt",
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/01_teacher_student_distill/runs/run_g1_distill_hist4/checkpoints/g1_student_policy.onnx",
+  "onnx_max_diff": 4.76837158203125e-07
+}

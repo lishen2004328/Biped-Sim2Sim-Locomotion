@@ -1,0 +1,21 @@
+{
+  "algo_id": "08_extreme_terrain_parkour",
+  "run_id": "run_parkour_asym_ppo",
+  "task": "parkour",
+  "method": "asym_ppo",
+  "robot": "unitree_g1_12dof",
+  "display_name": "run_parkour_asym_ppo｜G1 极限地形 (parkour · asym_ppo)",
+  "short_diff": "端到端非对称 PPO (Actor 212D 含 D435i / Critic 239D 特权) @ 高楼梯+梅花桩",
+  "d435i_offset_x": 0.55,
+  "num_envs": 512,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 1619.07,
+  "student_obs_dim": 212,
+  "priv_obs_dim": 239,
+  "action_dim": 12,
+  "action_scale": 0.25,
+  "gait_period": 0.6,
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/08_extreme_terrain_parkour/runs/run_parkour_asym_ppo/checkpoints/g1_parkour_asym_ppo.onnx",
+  "onnx_max_diff": 1.430511474609375e-06
+}

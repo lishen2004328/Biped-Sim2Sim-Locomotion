@@ -1,0 +1,21 @@
+{
+  "algo_id": "03_rllib_ppo_compare",
+  "run_id": "run_g1_rllib_01",
+  "task": "UnitreeG1MuJoCoStudent122-v0",
+  "display_name": "run_g1_rllib_01｜Ray RLlib CPU-Worker PPO 对比",
+  "short_diff": "对比基线：用 CPU 多进程 Ray RLlib PPO 替换 GPU 张量化 RSL-RL，量化采样吞吐、IPC 序列化瓶颈与收敛差异",
+  "ray_version": "2.52.1",
+  "num_workers": 4,
+  "train_batch_size": 4096,
+  "minibatch_size": 512,
+  "max_iterations": 20,
+  "seed": 42,
+  "use_gpu_learner": false,
+  "status": "train_completed",
+  "elapsed_sec": 75.24,
+  "mean_fps": 1387,
+  "peak_fps": 1453,
+  "total_steps": 81920,
+  "checkpoint_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/03_rllib_ppo_compare/runs/run_g1_rllib_01/checkpoints",
+  "metrics_csv": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/03_rllib_ppo_compare/runs/run_g1_rllib_01/logs/metrics.csv"
+}

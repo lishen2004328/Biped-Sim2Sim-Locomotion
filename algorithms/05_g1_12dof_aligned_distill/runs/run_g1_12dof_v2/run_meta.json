@@ -1,0 +1,18 @@
+{
+  "algo_id": "05_g1_12dof_aligned_distill",
+  "run_id": "run_g1_12dof_v2",
+  "robot": "unitree_g1_12dof",
+  "display_name": "run_g1_12dof_v2｜G1 同源 12-DoF 特权蒸馏 + 步态相位奖",
+  "short_diff": "G1同源12-DoF大步态防抖升级：强追速(3.0,std=0.30)+高抬腿腾空奖(2.0,0.22s)+action_rate(-0.015)+4帧降噪历史(188维)",
+  "num_envs": 512,
+  "teacher_iters": 500,
+  "student_iters": 250,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 1200.86,
+  "student_obs_dim": 188,
+  "action_dim": 12,
+  "teacher_ckpt": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/05_g1_12dof_aligned_distill/runs/run_g1_12dof_v2/teacher_checkpoints/model_499.pt",
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/05_g1_12dof_aligned_distill/runs/run_g1_12dof_v2/checkpoints/g1_12dof_student_policy.onnx",
+  "onnx_max_diff": 8.344650268554688e-07
+}

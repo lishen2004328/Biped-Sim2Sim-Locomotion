@@ -1,0 +1,21 @@
+{
+  "algo_id": "07_official_asym_ppo",
+  "run_id": "run_g1_asym_ppo_01",
+  "robot": "unitree_g1_12dof",
+  "scene_mode": "hardened",
+  "display_name": "run_g1_asym_ppo_01｜G1 官方端到端非对称 PPO (hardened)",
+  "short_diff": "单阶段端到端非对称 PPO（Actor 188D 零特权 / Critic 215D 特权），免除两阶段蒸馏拟合损耗",
+  "num_envs": 512,
+  "max_iters": 750,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 1368.41,
+  "student_obs_dim": 188,
+  "actor_obs_dim": 188,
+  "critic_obs_dim": 215,
+  "action_dim": 12,
+  "action_scale": 0.25,
+  "gait_period": 0.6,
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/07_official_asym_ppo/runs/run_g1_asym_ppo_01/checkpoints/g1_asym_ppo_actor.onnx",
+  "onnx_max_diff": 1.6689300537109375e-06
+}

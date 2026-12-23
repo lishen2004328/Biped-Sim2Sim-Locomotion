@@ -1,0 +1,37 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+MUJOCO_LOG.TXT
+
+# 模型训练权重与临时快照（仅放行正式 Run 的轻量部署 .onnx）
+*.pt
+*.pth
+*.npz
+*.onnx
+*.bak
+events.out.tfevents.*
+algorithms/*/runs/*/checkpoints/*
+!algorithms/*/runs/*/checkpoints/*.onnx
+algorithms/*/runs/*/teacher_checkpoints/
+
+# 临时冒烟、历史备份与失败对照目录
+algorithms/*/runs/*smoke*/
+algorithms/*/archive_*/
+algorithms/08_extreme_terrain_parkour/runs/run_stairs_focus_asym_01/
+
+# C++ 编译产物
+*.so
+*.o
+algorithms/06_sim2real_hardened/cpp_safety_guard/test_safety_guard
+
+# 门面展示视频放行（供 README.md 直接下载观看，排除临时失败对照）
+*.mp4
+!docs/media/*.mp4
+docs/media/g1_stairs_focus_compare.*
+
+# 虚拟环境与杂项输出
+.venv/
+outputs/
+wandb/
+docs/media/g1_stairs_focus_compare.*

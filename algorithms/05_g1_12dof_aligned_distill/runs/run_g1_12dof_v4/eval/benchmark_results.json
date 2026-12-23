@@ -1,0 +1,41 @@
+{
+  "algo_id": "05_g1_12dof_aligned_distill",
+  "run_id": "run_g1_12dof_v4",
+  "robot": "unitree_g1_12dof",
+  "protocol": "g1_12dof_student47_100trials_3seeds",
+  "trials_per_seed": 100,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cfr_pct": "95.67 ± 3.30",
+  "survival_sec": "3.945 ± 0.043",
+  "vel_rmse": "0.751 ± 0.012",
+  "torque_smoothness": "21.68 ± 0.17",
+  "final_pelvis_height": 0.7664,
+  "student_distill_onnx": {
+    "cfr_pct_mean": 95.6667,
+    "cfr_pct_std": 3.2998,
+    "survival_sec_mean": 3.9445,
+    "survival_sec_std": 0.0434,
+    "vel_rmse_mean": 0.7515,
+    "vel_rmse_std": 0.0124,
+    "torque_smoothness_mean": 21.6765,
+    "torque_smoothness_std": 0.1676,
+    "final_pelvis_height_mean": 0.7664,
+    "final_pelvis_height_std": 0.0105
+  },
+  "pure_pd_baseline": {
+    "cfr_pct_mean": 0.0,
+    "cfr_pct_std": 0.0,
+    "survival_sec_mean": 1.1783,
+    "survival_sec_std": 0.0028,
+    "vel_rmse_mean": 0.4746,
+    "vel_rmse_std": 0.0068,
+    "torque_smoothness_mean": 1.4755,
+    "torque_smoothness_std": 0.0197,
+    "final_pelvis_height_mean": 0.4449,
+    "final_pelvis_height_std": 0.0005
+  }
+}

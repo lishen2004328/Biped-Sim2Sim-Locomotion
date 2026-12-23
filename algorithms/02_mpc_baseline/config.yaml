@@ -1,0 +1,30 @@
+# ==============================================================================
+# 02_mpc_baseline 经典控制基线超参数配置 (Unitree G1 43-DoF MuJoCo)
+# ==============================================================================
+algorithm:
+  name: "02_mpc_baseline"
+  display_name: "02_mpc_baseline｜LIPM/SRBD+OSQP 滚动时域 QP-MPC 基线"
+  short_diff: "经典控制基线：零训练 50Hz SRBD+OSQP 滚动时域 QP-MPC + Capture Point 落足点 + MuJoCo 雅可比力矩映射"
+  pretrained_from: null
+  auto_resume: false
+
+mpc:
+  horizon: 5                  # 滚动预测时域步数 N (5x0.04s=0.20s)
+  dt_mpc: 0.04                # 预测网格离散步长 (s)
+  control_dt: 0.02            # 外部控制周期 (50Hz)
+  gait_period: 0.48           # 双足动态步态周期 (s)
+  double_support_ratio: 0.28  # 每半步双足过渡支撑比例
+  swing_height: 0.032         # 摆动腿净抬脚高度参考 (m)
+  target_com_height: 0.686    # 目标质心高度 (m)
+  friction_mu: 0.55           # 线性化摩擦锥保守系数
+  fz_min: 15.0                # 支撑足最小法向反力 (N)
+  fz_max: 480.0               # 支撑足最大法向反力 (N)
+  tau_ankle_roll_max: 5.0     # 踝横滚力矩约束上限 (Nm)
+  tau_ankle_pitch_max: 12.0   # 踝俯仰力矩约束上限 (Nm)
+  tau_yaw_max: 3.0            # 绕 Z 轴偏航扭转力矩上限 (Nm)
+  cp_gain: 0.72               # Capture Point 捕获点落足点增益
+  raibert_gain: 0.52          # Raibert 前馈速度增益
+  torque_scale: 0.28          # 增量 GRW 映射到关节 PD 目标的缩放因子
+  ik_damping: 0.06            # 摆动腿阻尼最小二乘逆运动学正则系数
+  ik_gain: 0.85               # 摆动腿水平雅可比落足点跟踪增益
+  stand_vel_thresh: 0.04      # 原地踏步/站立切换速度阈值

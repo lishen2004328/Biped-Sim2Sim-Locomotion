@@ -1,0 +1,17 @@
+{
+  "algo_id": "01_teacher_student_distill",
+  "run_id": "run_g1_distill_01",
+  "display_name": "run_g1_distill_01｜非对称特权蒸馏 + 步态相位奖 + 平滑惩罚",
+  "short_diff": "非对称Teacher-Student特权蒸馏(地形+接触力+摩擦/负载) + 周期步态参考奖 + 平滑惩罚",
+  "num_envs": 512,
+  "teacher_iters": 400,
+  "student_iters": 250,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 2104.08,
+  "student_obs_dim": 122,
+  "action_dim": 37,
+  "teacher_ckpt": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/01_teacher_student_distill/runs/run_g1_distill_01/teacher_checkpoints/model_749.pt",
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/01_teacher_student_distill/runs/run_g1_distill_01/checkpoints/g1_student_policy.onnx",
+  "onnx_max_diff": 7.152557373046875e-07
+}

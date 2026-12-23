@@ -1,0 +1,90 @@
+{
+  "algo_id": "06_sim2real_hardened",
+  "run_id": "run_g1_sim2real_01",
+  "robot": "unitree_g1_12dof",
+  "protocol": "g1_sim2real_188d_100trials_3seeds",
+  "trials_per_seed": 100,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cfr_pct": "98.67 ± 0.47",
+  "survival_sec": "3.988 ± 0.004",
+  "vel_rmse": "0.308 ± 0.006",
+  "torque_smoothness": "15.90 ± 0.08",
+  "final_pelvis_height": 0.7821,
+  "student_distill_onnx": {
+    "cfr_pct_mean": 98.6667,
+    "cfr_pct_std": 0.4714,
+    "survival_sec_mean": 3.9883,
+    "survival_sec_std": 0.0044,
+    "vel_rmse_mean": 0.3085,
+    "vel_rmse_std": 0.0061,
+    "torque_smoothness_mean": 15.8986,
+    "torque_smoothness_std": 0.081,
+    "final_pelvis_height_mean": 0.7821,
+    "final_pelvis_height_std": 0.0017
+  },
+  "pure_pd_baseline": {
+    "cfr_pct_mean": 0.0,
+    "cfr_pct_std": 0.0,
+    "survival_sec_mean": 1.1783,
+    "survival_sec_std": 0.0028,
+    "vel_rmse_mean": 0.4746,
+    "vel_rmse_std": 0.0068,
+    "torque_smoothness_mean": 1.4755,
+    "torque_smoothness_std": 0.0197,
+    "final_pelvis_height_mean": 0.4449,
+    "final_pelvis_height_std": 0.0005
+  },
+  "harsh_sim2real_benchmark": {
+    "v5_flat_no_guard": {
+      "cfr_pct_mean": 56.6667,
+      "cfr_pct_std": 2.6247,
+      "survival_sec_mean": 3.3121,
+      "survival_sec_std": 0.1092,
+      "vel_rmse_mean": 0.6311,
+      "vel_rmse_std": 0.0337,
+      "torque_smoothness_mean": 30.0697,
+      "torque_smoothness_std": 0.5229,
+      "final_pelvis_height_mean": 0.6341,
+      "final_pelvis_height_std": 0.0101,
+      "title": "05 v5 平地策略 (无C++护盾)"
+    },
+    "06_hardened_no_guard": {
+      "cfr_pct_mean": 70.3333,
+      "cfr_pct_std": 0.9428,
+      "survival_sec_mean": 3.5922,
+      "survival_sec_std": 0.0485,
+      "vel_rmse_mean": 0.5245,
+      "vel_rmse_std": 0.0142,
+      "torque_smoothness_mean": 21.3833,
+      "torque_smoothness_std": 0.5412,
+      "final_pelvis_height_mean": 0.6819,
+      "final_pelvis_height_std": 0.0034,
+      "title": "06 加固策略 (无C++护盾)"
+    },
+    "06_hardened_with_cpp_guard": {
+      "cfr_pct_mean": 71.6667,
+      "cfr_pct_std": 4.1899,
+      "survival_sec_mean": 3.6151,
+      "survival_sec_std": 0.0443,
+      "vel_rmse_mean": 0.5228,
+      "vel_rmse_std": 0.0231,
+      "torque_smoothness_mean": 21.4429,
+      "torque_smoothness_std": 0.5837,
+      "final_pelvis_height_mean": 0.6842,
+      "final_pelvis_height_std": 0.016,
+      "title": "06 加固策略 + C++17 实时安全保护环",
+      "guard_stats_total": {
+        "total_steps": 517,
+        "estop_steps": 0,
+        "soft_limit_events": 35,
+        "rate_limit_events": 0,
+        "torque_clamp_events": 10,
+        "nan_sanitize_events": 0
+      }
+    }
+  }
+}

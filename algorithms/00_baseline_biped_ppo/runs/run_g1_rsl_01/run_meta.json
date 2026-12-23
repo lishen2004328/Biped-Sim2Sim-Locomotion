@@ -1,0 +1,17 @@
+{
+  "algo_id": "00_baseline_biped_ppo",
+  "run_id": "run_g1_rsl_01",
+  "task": "Isaac-Velocity-Flat-G1-v0",
+  "display_name": "run_g1_rsl_01｜Unitree G1 RSL-RL 无头训练",
+  "short_diff": "基于model_18.pt追加500轮正式长训并重导出ONNX",
+  "num_envs": 512,
+  "max_iterations": 500,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 793.52,
+  "obs_dim": 123,
+  "action_dim": 37,
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/00_baseline_biped_ppo/runs/run_g1_rsl_01/checkpoints/g1_policy.onnx",
+  "onnx_max_diff": 4.172325134277344e-07,
+  "resumed_from": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/00_baseline_biped_ppo/runs/run_g1_rsl_01/checkpoints/model_18.pt"
+}

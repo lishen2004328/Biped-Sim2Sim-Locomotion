@@ -1,0 +1,19 @@
+{
+  "algo_id": "04_booster_t1_distill",
+  "run_id": "run_t1_distill_v2",
+  "robot": "booster_t1_12dof",
+  "display_name": "run_t1_distill_v2｜Booster T1 非对称特权蒸馏 + 步态相位奖",
+  "short_diff": "T1大步态防抖升级：强追速(3.0,std=0.30)+高抬腿腾空奖(2.0,0.22s)+action_scale=0.25防抖+4帧降噪历史(188维)",
+  "num_envs": 512,
+  "teacher_iters": 500,
+  "student_iters": 250,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 1242.47,
+  "student_obs_dim": 188,
+  "action_dim": 12,
+  "action_scale": 0.25,
+  "teacher_ckpt": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/04_booster_t1_distill/runs/run_t1_distill_v2/teacher_checkpoints/model_499.pt",
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/04_booster_t1_distill/runs/run_t1_distill_v2/checkpoints/t1_student_policy.onnx",
+  "onnx_max_diff": 1.430511474609375e-06
+}

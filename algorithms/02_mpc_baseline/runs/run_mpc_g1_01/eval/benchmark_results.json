@@ -1,0 +1,35 @@
+{
+  "algo_id": "02_mpc_baseline",
+  "run_id": "run_mpc_g1_01",
+  "protocol": "g1_mujoco_100trials_3seeds",
+  "trials_per_seed": 100,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cfr_pct": "0.00 ± 0.00",
+  "survival_sec": "1.881 ± 0.013",
+  "vel_rmse": "0.718 ± 0.007",
+  "torque_smoothness": "42.32 ± 0.21",
+  "final_pelvis_height": 0.4307,
+  "mpc_qp_baseline": {
+    "cfr_pct_mean": 0.0,
+    "cfr_pct_std": 0.0,
+    "survival_sec_mean": 1.881,
+    "survival_sec_std": 0.0128,
+    "vel_rmse_mean": 0.718,
+    "vel_rmse_std": 0.0069,
+    "torque_smoothness_mean": 42.3187,
+    "torque_smoothness_std": 0.2073,
+    "final_pelvis_height_mean": 0.4307,
+    "final_pelvis_height_std": 0.0016
+  },
+  "solver_stats": {
+    "mean_solve_ms": 0.6071,
+    "p95_solve_ms": 0.8632,
+    "max_solve_ms": 6.8271,
+    "qp_fail_count": 0,
+    "total_steps": 28215
+  }
+}

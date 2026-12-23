@@ -1,0 +1,23 @@
+algorithm:
+  name: "01_teacher_student_distill"
+  display_name: "01_teacher_student_distill｜非对称特权蒸馏 + 周期步态相位奖 + 平滑惩罚"
+  short_diff: "非对称Teacher-Student特权蒸馏(地形+接触力+摩擦/负载) + 周期步态参考奖 + 平滑惩罚"
+  pretrained_from: null
+  auto_resume: true
+
+hyperparameters:
+  learning_rate: 0.001
+  num_envs: 512
+  teacher_iters: 500
+  student_iters: 250
+  gait_period_sec: 0.8
+  gait_reward_weight: 0.8
+  action_rate_weight: -0.015
+  dof_acc_weight: -2.5e-7
+  dof_torques_weight: -5.0e-6
+
+domain_randomization:
+  static_friction_range: [0.45, 1.30]
+  dynamic_friction_range: [0.40, 1.20]
+  torso_mass_add_kg: [-1.0, 2.5]
+  push_vel_xy_mps: 0.65

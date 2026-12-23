@@ -1,0 +1,29 @@
+# ==============================================================================
+# 00_baseline_biped_ppo 双足基线超参数配置
+# ==============================================================================
+algorithm:
+  name: "00_baseline_biped_ppo"
+  display_name: "00_baseline_biped_ppo｜双足基线(非对称Actor-Critic+周期步态奖励)"
+  short_diff: "基线：47维Student传感器Actor + 70维特权Critic + 步态相位惩罚"
+  pretrained_from: null
+  auto_resume: true
+
+hyperparameters:
+  learning_rate: 0.001
+  entropy_coef: 0.005
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  num_envs: 1024            # 4070S 12GB 显存安全值
+  gait_period_sec: 0.8
+  torque_smooth_coef: 0.0002
+
+domain_randomization:
+  friction_range: [0.5, 1.25]
+  payload_mass_kg: [-1.0, 2.0]
+  push_vel_xy_mps: 0.8
+
+storage_policy:
+  keep_best: 3
+  keep_latest: 1
+  prune_intermediate: true

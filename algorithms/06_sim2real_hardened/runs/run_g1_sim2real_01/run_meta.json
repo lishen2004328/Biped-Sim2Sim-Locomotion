@@ -1,0 +1,36 @@
+{
+  "algo_id": "06_sim2real_hardened",
+  "run_id": "run_g1_sim2real_01",
+  "robot": "unitree_g1_12dof",
+  "display_name": "run_g1_sim2real_01｜G1 12-DoF Sim-to-Real 全域加固 + C++安全护盾",
+  "short_diff": "v5 0.6s挺拔步态 + 10~25ms亚步控制延迟 + ±15% PD/摩擦扰动 + ±2cm微凹凸地形 + C++安全护盾",
+  "num_envs": 512,
+  "teacher_iters": 500,
+  "student_iters": 250,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 1340.89,
+  "student_obs_dim": 188,
+  "action_dim": 12,
+  "action_scale": 0.25,
+  "gait_period": 0.6,
+  "control_delay_ms": [
+    10,
+    25
+  ],
+  "pd_gain_scale_range": [
+    0.85,
+    1.15
+  ],
+  "joint_friction_add_nm": [
+    0.05,
+    0.45
+  ],
+  "terrain_roughness_m": [
+    -0.02,
+    0.02
+  ],
+  "teacher_ckpt": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/06_sim2real_hardened/runs/run_g1_sim2real_01/teacher_checkpoints/model_499.pt",
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/06_sim2real_hardened/runs/run_g1_sim2real_01/checkpoints/g1_sim2real_student.onnx",
+  "onnx_max_diff": 9.5367431640625e-07
+}
