@@ -1,0 +1,33 @@
+{
+  "algo_id": "09_skydive_rua_brain",
+  "run_id": "run_skydive_rua_01",
+  "protocol": "rua_stairs_bridge_30trials_3seeds",
+  "robot": "unitree_g1_12dof",
+  "display_name": "run_skydive_rua_01｜07/08 双技能热切 + 5Hz 异步大脑中线纠偏 (150ms)",
+  "short_diff": "不重训权重：5Hz 异步视觉大脑 + 07↔08 双技能余弦混合 + C++17 护盾",
+  "cfr_pct": "90.00 ± 4.71",
+  "survival_sec": "8.098 ± 0.210",
+  "vel_rmse": "-",
+  "final_pelvis_height": 0.78,
+  "torque_smoothness": "34.94 ± 0.26",
+  "raw": {
+    "cfr_pct_mean": 90.0,
+    "cfr_pct_std": 4.714,
+    "edge_fall_count_mean": 0.0,
+    "edge_fall_count_std": 0.0,
+    "pass_3m5_pct_mean": 92.2222,
+    "pass_3m5_pct_std": 3.1427,
+    "max_x_mean_mean": 5.0981,
+    "max_x_mean_std": 0.1503,
+    "max_abs_y_mean_mean": 1.2565,
+    "max_abs_y_mean_std": 0.0481,
+    "max_abs_y_p95_mean": 2.2623,
+    "max_abs_y_p95_std": 0.0417,
+    "survival_sec_mean": 8.098,
+    "survival_sec_std": 0.2103,
+    "torque_smoothness_mean": 34.9417,
+    "torque_smoothness_std": 0.2578,
+    "avg_switches_mean": 3.0,
+    "avg_switches_std": 0.0272
+  }
+}

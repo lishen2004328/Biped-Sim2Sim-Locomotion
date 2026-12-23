@@ -21,6 +21,7 @@
 | `06_sim2real_hardened` | 在 G1 v5 上注入 `10~25ms` 延迟 + `±15%` PD/摩擦扰动 + `±2cm` 微凹凸盲走 + C++17 实时安全护盾 | 🟢 Stage 1-5 已验收 |
 | `07_official_asym_ppo` | 官方单阶段端到端非对称 PPO（Actor 188D 零特权 / Critic 215D 特权），免除两阶段蒸馏拟合损耗 | 🟢 Stage 1-5 已验收 |
 | `08_extreme_terrain_parkour` | 8×8 课程高楼梯(16cm)+深坑梅花桩(-35cm) + D435i 24D 前向深度栅格 + MuJoCo 3D 双赛道对比 | 🟢 Stage 1-5 已验收 |
+| `09_skydive_rua_brain` | 零重训：5Hz 异步俯视视觉大脑 + 8091 Web 流 + 07↔08 双技能热切（兼容 Freefall / PyRUA-Lean） | 🟢 Stage 1-5 已验收 |
 
 ## 3. 100-Trials × 3 Seeds Sim-to-Sim Push Recovery 榜单
 | 算法 / Run ID | 引擎跨域链路 | 抗跌倒成功率 (CFR) ↑ | 平均存活 (s) ↑ | 速度跟踪误差 ↓ | 平均扭矩平滑度 ↓ |

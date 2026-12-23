@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>09 Skydive-RUA 双足大小脑实时控制台</title>
+  <style>
+    :root { --bg: #0f1420; --card: #171f2f; --line: #273249; --fg: #e8eef7; --muted: #8ea0bb; --accent: #52e3b6; --warn: #f6b76b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); padding: 14px 18px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+    header h1 { font-size: 17px; margin: 0; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    img.stream { width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #090d16; display: block; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-variant-numeric: tabular-nums; font-size: 12px; }
+    .badge { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); background: #101725; }
+    .badge.ok { border-color: var(--accent); color: var(--accent); }
+    .badge.warn { border-color: var(--warn); color: var(--warn); }
+    .ctrl-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    button { cursor: pointer; background: #1e2940; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 12px; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #092019; border-color: transparent; font-weight: 700; }
+    button.danger { background: #6b242a; border-color: #9e3841; }
+    input[type=text] { flex: 1; background: #0e1422; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font-size: 12px; }
+    label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; }
+    input[type=range] { width: 100%; }
+    .log { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; color: #b5c4db; max-height: 195px; overflow-y: auto; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 8px; }
+    .log div { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>09 Skydive-RUA 双足大小脑分层实时控制台</h1>
+      <div class="sub">大脑 5Hz 异步队列（兼容 Freefall / PyRUA-Lean） · 小脑 50Hz ONNX（07 平地 ↔ 08 楼梯零重训） · 脊髓 400Hz C++17 安全护盾</div>
+    </div>
+    <div id="statusBadge" class="badge ok">INIT</div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <img class="stream" src="/api/stream.mjpg" alt="MuJoCo 双视角实时画面流"/>
+      <div class="badges" id="telemetry">
+        <span class="badge">X: -</span>
+        <span class="badge">Y: -</span>
+        <span class="badge">Yaw: -</span>
+        <span class="badge ok">Skill: -</span>
+        <span class="badge">Latency: -</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sub" style="margin-bottom:4px;">向大脑下发自然语言指令（或由 Freefall / PyRUA-Lean 调 <code>POST /api/brain_cmd</code>）</div>
+      <div class="ctrl-row">
+        <input id="nlInput" type="text" placeholder="例如：上楼梯往左纠偏 / 切平地加快速度"/>
+        <button class="primary" onclick="sendNL()">发送</button>
+      </div>
+
+      <div class="ctrl-row">
+        <button onclick="setConfig({skill_override:'auto'})">技能：自动路由</button>
+        <button onclick="setConfig({skill_override:'flat'})">锁定 07 平地</button>
+        <button onclick="setConfig({skill_override:'stairs'})">锁定 08 楼梯</button>
+      </div>
+
+      <div class="ctrl-row">
+        <button id="brainToggle" onclick="toggleBrain()">视觉中线纠偏：开</button>
+        <button class="danger" onclick="post('/api/push',{force_n:95,dir_deg:90,duration_s:0.14})">一键 95N 侧推</button>
+        <button onclick="post('/api/reset',{})">重置赛道</button>
+      </div>
+
+      <label><span>模拟大脑异步推理延迟 (Wall-Clock)</span><strong id="latVal">150 ms</strong></label>
+      <input id="latSlider" type="range" min="0" max="500" step="25" value="150" oninput="onLat(this.value)"/>
+
+      <div class="log" id="cmdLog"></div>
+    </div>
+  </div>
+
+  <script>
+    let brainOn = true;
+    async function post(url, body) {
+      await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    }
+    async function sendNL() {
+      const inp = document.getElementById('nlInput');
+      if (!inp.value.trim()) return;
+      await post('/api/brain_cmd', {text: inp.value.trim()});
+      inp.value = '';
+    }
+    async function setConfig(cfg) { await post('/api/config', cfg); }
+    async function toggleBrain() {
+      brainOn = !brainOn;
+      document.getElementById('brainToggle').textContent = '视觉中线纠偏：' + (brainOn ? '开' : '关');
+      await setConfig({cv_brain_enabled: brainOn});
+    }
+    function onLat(v) {
+      document.getElementById('latVal').textContent = v + ' ms';
+      setConfig({latency_ms: Number(v)});
+    }
+    async function poll() {
+      try {
+        const s = await (await fetch('/api/state')).json();
+        document.getElementById('statusBadge').textContent = `${s.status || '-'} · t=${s.sim_time ?? 0}s`;
+        document.getElementById('telemetry').innerHTML = `
+          <span class="badge">X: ${s.x ?? '-'}m</span>
+          <span class="badge">Y: ${s.y ?? '-'}m</span>
+          <span class="badge">Yaw: ${s.yaw_deg ?? '-'}°</span>
+          <span class="badge ok">Skill: ${s.skill === 'stairs' ? '08-STAIRS' : '07-FLAT'} (sw=${s.switch_count ?? 0})</span>
+          <span class="badge ${s.is_stale ? 'warn' : ''}">Lat: ${s.latency_ms ?? 0}ms · wd=${s.watchdog_triggers ?? 0}</span>
+          <span class="badge">cmd: [${s.cmd_vx ?? 0}, ${s.cmd_wz ?? 0}]</span>
+        `;
+        const log = document.getElementById('cmdLog');
+        log.innerHTML = (s.history || []).map(h => `<div>[${h.t_sent}→${h.t_due}s] ${h.source} | vx=${h.vx} wz=${h.wz} sk=${h.skill} | ${h.reason}</div>`).join('');
+      } catch (e) {}
+    }
+    setInterval(poll, 350);
+    poll();
+  </script>
+</body>
+</html>

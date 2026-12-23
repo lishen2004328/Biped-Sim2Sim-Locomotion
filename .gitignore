@@ -32,6 +32,11 @@ docs/media/g1_stairs_focus_compare.*
 
 # 虚拟环境与杂项输出
 .venv/
+.env
+.env.*
+!.env.example
+!.env.local.example
+third_party/
 outputs/
 wandb/
 docs/media/g1_stairs_focus_compare.*

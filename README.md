@@ -21,6 +21,11 @@
 | ![G1 Parkour Stairs](docs/media/g1_parkour_stairs_compare.gif) | ![G1 Parkour Stones](docs/media/g1_parkour_stones_compare.gif) |
 | [下载高清 MP4](docs/media/g1_parkour_stairs_compare.mp4) · [关键帧](docs/media/g1_parkour_stairs_compare_frame.png) | [下载高清 MP4](docs/media/g1_parkour_stones_compare.mp4) · [关键帧](docs/media/g1_parkour_stones_compare_frame.png) |
 
+### Skydive / RUA 异步大小脑分层闭环（`09_skydive_rua_brain` · 零重训热切）
+
+- **核心效果（540 场定量消融 + 延迟压测）**：复用 `07`（平地抗推）与 `08`（高楼梯）ONNX 零重训，通过 `5 Hz` 异步俯视视觉中线大脑（`150ms` 延迟队列 + 看门狗）与 `300ms` 余弦交叉淡入双技能热切，将高楼梯桥全程通过率由 `66.67 ± 7.20%` 提升至 **`90.00 ± 4.71%`（`+23.33%`）**，**边缘坠桥彻底清零（`3.0 → 0.0`）**；`300ms / 500ms` 大脑卡顿下仍保持 `0.0` 坠桥。
+- [下载同屏对比 MP4](docs/media/g1_skydive_rua_compare.mp4) · [关键帧](docs/media/g1_skydive_rua_compare_frame.png) · `8091` 端口兼容 **Freefall / PyRUA-Lean** 外部 REST 接入（`POST /api/brain_cmd`、`GET /api/frame.jpg`）。
+
 ---
 
 ## 2. 核心技术架构与突破亮点

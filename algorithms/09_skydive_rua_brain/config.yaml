@@ -1,0 +1,14 @@
+algo_id: 09_skydive_rua_brain
+robot: unitree_g1_12dof
+short_diff: "不重训任何 RL 权重，用异步慢频指令总线 + Web 画面流对接开源 Skydive/RUA 范式，实现 07/08 双技能热切与楼梯视觉中线纠偏"
+parent_skills:
+  flat_07: "algorithms/07_official_asym_ppo/runs/run_g1_asym_ppo_01/checkpoints/g1_asym_ppo_actor.onnx"
+  stairs_08: "algorithms/08_extreme_terrain_parkour/runs/run_parkour_asym_1500/checkpoints/g1_parkour_asym_ppo.onnx"
+architecture:
+  spine_hz: 400           # C++17 SafetyGuard 实时保护环
+  cerebellum_hz: 50       # 07/08 ONNX 双技能平衡小脑
+  brain_hz: 5             # 慢频视觉/语义大脑 (兼容 Freefall / PyRUA-Lean REST API)
+  default_brain_latency_ms: 150
+  watchdog_timeout_ms: 450
+  skill_blend_steps: 15   # 300ms 余弦平滑过渡混合
+  web_port: 8091
