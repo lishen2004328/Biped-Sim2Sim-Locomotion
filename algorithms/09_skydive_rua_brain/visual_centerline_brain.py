@@ -17,40 +17,40 @@ import numpy as np
 
 def estimate_centerline_offset_from_rgb(topdown_rgb: np.ndarray) -> Tuple[float, float]:
     """
-    从俯视 RGB 图像中分割浅色楼梯/平台桥面区域，返回归一化横向偏离 (-1..+1) 与桥面置信度。
-    假设相机居中位于机器人上方并沿世界 +X 朝前。
+    从俯视 RGB 图像中通过 HSV 色彩空间精准分割米黄/灰蓝楼梯平台桥面（剔除深蓝棋盘格背景高光），
+    返回归一化横向偏离 (-1..+1) 与桥面置信度。
     """
     if topdown_rgb is None or topdown_rgb.size == 0:
         return 0.0, 0.0
     h, w, _ = topdown_rgb.shape
-    # 取机器人前方 25%~70% 视野水平带作为桥面中心线采样窗口
     roi = topdown_rgb[int(h * 0.25) : int(h * 0.70), :, :]
-    gray = cv2.cvtColor(roi, cv2.COLOR_RGB2GRAY)
-    # 桥面（灰蓝/米黄）显著亮于深蓝背景底板
-    mask = (gray > 72).astype(np.uint8)
+    hsv = cv2.cvtColor(roi, cv2.COLOR_RGB2HSV)
+    sat, val = hsv[:, :, 1], hsv[:, :, 2]
+    # 桥面特征：明显亮于深蓝底板，且要么偏米黄高亮度要么饱和度与亮度均高于背景暗格
+    mask = ((val > 95) & (sat > 22)).astype(np.uint8)
     cols = mask.sum(axis=0)
     total = float(cols.sum())
-    if total < 20.0:
+    if total < 30.0:
         return 0.0, 0.0
     xs = np.arange(w, dtype=np.float32)
     centroid_x = float((xs * cols).sum() / total)
-    # 正值表示桥面中心在图像右侧，即机器人已偏左 (+Y)
     norm_offset = float(np.clip((centroid_x - (w * 0.5)) / (w * 0.5), -1.0, 1.0))
-    conf = float(np.clip(total / float(roi.shape[0] * roi.shape[1] * 0.4), 0.0, 1.0))
+    conf = float(np.clip(total / float(roi.shape[0] * roi.shape[1] * 0.35), 0.0, 1.0))
     return norm_offset, conf
 
 
 class VisualCenterlineBrain:
-    """5 Hz 慢频视觉大脑：负责楼梯/高桥中线纠偏与双技能语义调度。"""
+    """5 Hz 慢频视觉大脑：采用串级目标航向限幅，杜绝大侧偏时位置项淹没航向项诱发蟹行超调。"""
 
     def __init__(
         self,
         brain_hz: float = 5.0,
         target_vx: float = 0.65,
-        k_y: float = 0.35,
-        k_yaw: float = 0.85,
+        k_y: float = 0.22,
+        k_yaw: float = 1.00,
         max_wz: float = 0.38,
-        y_deadzone: float = 0.12,
+        y_deadzone: float = 0.10,
+        max_target_yaw_deg: float = 20.0,
     ):
         self.period = 1.0 / max(0.5, float(brain_hz))
         self.target_vx = float(target_vx)
@@ -58,6 +58,7 @@ class VisualCenterlineBrain:
         self.k_yaw = float(k_yaw)
         self.max_wz = float(max_wz)
         self.y_deadzone = float(y_deadzone)
+        self.max_target_yaw = math.radians(float(max_target_yaw_deg))
         self._last_eval_t = -1e9
         self.user_skill_override: str = "auto"
 
@@ -88,9 +89,10 @@ class VisualCenterlineBrain:
             est_y_err = pos_y
             src_tag = "cv_geo_brain"
 
-        # 仅在超出死区后施加强纠偏，防止直行中无谓左右扭动
+        # 串级目标航向限幅：绝不允许为拉回 y 而把机身硬甩超过 ±max_target_yaw (±20°)！
         y_eff = 0.0 if abs(est_y_err) < self.y_deadzone else est_y_err
-        wz_cmd = -self.k_y * y_eff - self.k_yaw * yaw_rad
+        target_yaw = float(np.clip(-self.k_y * y_eff, -self.max_target_yaw, self.max_target_yaw))
+        wz_cmd = self.k_yaw * (target_yaw - yaw_rad)
         wz_cmd = float(np.clip(wz_cmd, -self.max_wz, self.max_wz))
 
         # 结合 D435i 局部起伏给大脑层技能建议（若用户未强锁技能）

@@ -1,0 +1,20 @@
+{
+  "algo_id": "10_parkour_sym_v2",
+  "run_id": "run_parkour_sym_v2_1500",
+  "robot": "unitree_g1_12dof",
+  "display_name": "run_parkour_sym_v2_1500｜G1 对称版直桥楼梯 v2",
+  "short_diff": "左右镜像增强+Mirror Loss(1.0) | 直桥悬崖上下楼梯 | wz∈[-0.8,+0.8] | 强偏航追踪(exp std=0.15 w=3.5 + L2=-0.50)",
+  "d435i_offset_x": 0.55,
+  "num_envs": 512,
+  "mirror_coeff": 1.0,
+  "seed": 42,
+  "status": "train_onnx_passed",
+  "elapsed_sec": 2891.66,
+  "student_obs_dim": 212,
+  "priv_obs_dim": 239,
+  "action_dim": 12,
+  "action_scale": 0.25,
+  "gait_period": 0.6,
+  "onnx_path": "/mnt/d/Biped_Sim2Sim_Workspace/algorithms/10_parkour_sym_v2/runs/run_parkour_sym_v2_1500/checkpoints/g1_parkour_sym_v2.onnx",
+  "onnx_max_diff": 7.152557373046875e-07
+}

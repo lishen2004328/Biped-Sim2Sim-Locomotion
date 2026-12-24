@@ -1,0 +1,18 @@
+algorithm:
+  id: 10_parkour_sym_v2
+  robot: unitree_g1_12dof
+  display_name: "10_parkour_sym_v2｜对称版直桥楼梯 v2（治本偏航与左转失聪）"
+  short_diff: "相对 08 新增 4 项治本改动：① rsl_rl 原生左右镜像增强 + Mirror Loss (coeff=1.0)；② 直桥悬崖上下楼梯地形（含 ±20° 偏姿入坡）；③ 放宽 ang_vel_z∈[-0.8, +0.8] rad/s；④ 收紧偏航追踪 (exp std=0.15 weight=3.5 + L2=-0.50)"
+  baseline_id: 08_extreme_terrain_parkour
+  deploy_obs_dim: 212
+  priv_obs_dim: 239
+  action_dim: 12
+  action_scale: 0.25
+  gait_period_sec: 0.6
+  default_total_iters: 1500
+  default_num_envs: 512
+  symmetry:
+    use_data_augmentation: true
+    use_mirror_loss: true
+    mirror_loss_coeff: 1.0
+  video_name_rule: "10_直桥对称v2_对比旧08楼梯走直线.mp4"

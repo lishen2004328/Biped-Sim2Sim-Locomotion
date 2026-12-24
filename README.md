@@ -24,7 +24,19 @@
 ### Skydive / RUA 异步大小脑分层闭环（`09_skydive_rua_brain` · 零重训热切）
 
 - **核心效果（540 场定量消融 + 延迟压测）**：复用 `07`（平地抗推）与 `08`（高楼梯）ONNX 零重训，通过 `5 Hz` 异步俯视视觉中线大脑（`150ms` 延迟队列 + 看门狗）与 `300ms` 余弦交叉淡入双技能热切，将高楼梯桥全程通过率由 `66.67 ± 7.20%` 提升至 **`90.00 ± 4.71%`（`+23.33%`）**，**边缘坠桥彻底清零（`3.0 → 0.0`）**；`300ms / 500ms` 大脑卡顿下仍保持 `0.0` 坠桥。
-- [下载同屏对比 MP4](docs/media/g1_skydive_rua_compare.mp4) · [关键帧](docs/media/g1_skydive_rua_compare_frame.png) · `8091` 端口兼容 **Freefall / PyRUA-Lean** 外部 REST 接入（`POST /api/brain_cmd`、`GET /api/frame.jpg`）。
+- **复合多段热切换与入楼偏航门控（`07↔08↔07`, 360 场盲测）**：在 `平地 95N 横推 → 6 上/下高楼梯 → 终点平地 90N 斜推`（严格 `|y|>=2.45m` 出桥判负）考场中，串级目标航向限幅（`±20°`）将复合通关率由 `45.0±4.1%` 提至 **`51.7±2.4%`**；叠加 **入楼 `±6°` 偏航回正门控**（暂留 `07` 慢速满幅回正）后，入楼平均 `|yaw|` 从 `32.9°` 降至 **`21.7°`（`-34%`）**、边缘坠桥从 `2.7` 狂降至 **`0.3/Seed`（`-88.9%`）**、`CompCFR` 达 **`55.0±7.1%`**。
+- 视频与接口：[楼梯中线纠偏 MP4](docs/media/g1_skydive_rua_compare.mp4) · [入楼偏航门控±6° MP4](docs/media/09_复合热切_入楼偏航门控±6度对比.mp4) · [真 VLM Freefall vs PyRUA MP4](docs/media/g1_real_vlm_freefall_vs_pyrua.mp4) · `8091` 端口兼容 **Freefall / PyRUA-Lean** 外部 REST 接入（`POST /api/brain_cmd`、`GET /api/frame.jpg`）。
+
+### 对称版直桥楼梯 v2.1 与复合热切换巅峰战绩（`10_parkour_sym_v2` · `ck250`）
+
+- **治本突破（`rsl_rl` 原生 `2×` 左右镜像增强 + `Mirror Loss` + 直桥悬崖地形 + `wz∈[-0.8,+0.8]` + 强偏航追踪）**：针对体检定位的旧 `08` 四大硬伤（无对称约束导致右髋偏航大 `15×`、左转 `+0.40` 响应仅 `2.3%`、四面金字塔楼梯未见悬崖、`wz` 锁死 `±0.25`），经 `v2` 1500 轮基础对称训练与 **`v2.1` 精修**（从 `model_1400.pt` 保留优化器动量热启动 600 轮，`mirror_coeff=0.3`、`100%` 纯直桥高阶 `0.08~0.14m`、短起步距 `1.0m`），锁定黄金甜点 **`model_250.pt`**（ONNX `diff=1.67e-06`）：
+  - **对称性与转向**：纯平地直走 6s `yaw` 从 `-22.0°` 锐减至 **`-3.2°`（`-85.5%`）**，`±0.40 rad/s` 左右转达 **`+0.331 / -0.328`（`82.5%` 绝对镜像对称，左转暴涨 `36×`）**，`±0.80 rad/s` 达 **`+0.659 / -0.655`**。
+  - **复合全桥热切换（`07↔10_v2.1↔07`, 240 场严格 `|y|>=2.45m`）**：**`CompCFR` 从 `38.3%`（纯旧 `08`）/ `51.7%`（`09`+旧 `08`）跃升至 `76.7 ± 8.5%`**，`P1=100.0%`、**`P2 楼梯=91.7%`**、**`EdgeFall=0.0`（彻底清零）**、`MaxX=8.01m`；且无需额外刹停门控补丁（无门控 `76.7%` > 加门控 `61.7%`）。
+
+| `09 + 10 v2.1 (ck250)` 全桥扛双推零跌倒 (`95N` + `94N`) | `10 v2` 基础对称版 vs 旧 `08` 纯楼梯直行 |
+| :---: | :---: |
+| ![G1 Composite Sym v2.1](docs/media/10_复合热切_07接对称v21全桥扛双推.gif) | ![G1 Straight Sym v2](docs/media/10_直桥对称v2_对比旧08楼梯走直线.gif) |
+| [下载高清 MP4](docs/media/10_复合热切_07接对称v21全桥扛双推.mp4) · [下楼扛二推帧](docs/media/10_复合热切_07接对称v21全桥扛双推_下楼帧.png) · [终段冲线帧](docs/media/10_复合热切_07接对称v21全桥扛双推_终段帧.png) | [下载高清 MP4](docs/media/10_直桥对称v2_对比旧08楼梯走直线.mp4) · [关键帧](docs/media/10_直桥对称v2_对比旧08楼梯走直线_关键帧.png) |
 
 ---
 
@@ -52,6 +64,7 @@ flowchart LR
 4. **单阶段端到端非对称 PPO vs 两阶段蒸馏 1:1 消融 (`07_official_asym_ppo`)**：在完全相同的 `188D` 零特权观测、`06` 全域真机扰动环境与 `750` 轮迭代预算下，单阶段非对称 PPO（Actor `188D` 盲走 / Critic `215D` 特权）因消除了“特权 Teacher → 盲走 Student”的不可实现性拟合间隙（Realizability Gap），在标准黄金考场刷新全场最高 **`99.67 ± 0.47%`** CFR（`vx=0.646 m/s`, `height=0.7888 m`），在恶劣真机压力考场飙升至 **`87.67 ± 0.47%`**（+ C++ 安全护盾 **`86.67 ± 2.05%`**），较两阶段蒸馏 `06`（`71.67%`）再跃升 **`+15~16%`**；同时量化出两阶段蒸馏在扭矩平滑度（`15.90` vs `23.33`）与早期收敛速度上的互补优势。
 5. **极限地形视觉跑酷突破 (`08_extreme_terrain_parkour`)**：构建 8×8 课程高楼梯（`5~16 cm` 上下行）与 `-35 cm` 深坑梅花桩，部署端接入 `6×4` 带噪模拟机载 D435i 前向深度栅格（`212D`）。同等 800 轮下端到端非对称 PPO（`67.78 ± 5.67%`）显著优于两阶段蒸馏（`22.22 ± 5.67%`）；进一步采用“单进程直通 1500 轮 + 温和 L2 防偏航漂移 + 独立 MuJoCo 峰值选优 (`ck1150`)”后，`run_parkour_asym_1500` 将高楼梯上下全程拉升至 **`82.22 ± 7.86%`** CFR（`Pass2m = 100.0%`、`Pass3.5m = 87.8%`、`Surv = 7.57s`，9 秒视频零跌倒贯通 `5.92 m`），梅花桩前段过桩率 `Pass2m` 同步飙升 3.3× 至 **`73.3%`**（`MaxX = 2.84 m`）。
 6. **经典控制 QP-MPC 与分布式框架量化对照**：零训练实现 50 Hz `SRBD + OSQP QP-MPC`（`0.6071 ms/step`, `0/28215` 回退），定量实证固定步频线性化 MPC 在高强横推下（`0.00%` CFR / `1.881s` 存活）与 RL 策略的抗扰代差；通过 `constraints.txt` 安全锁版安装 `ray==2.52.1`，同机实测单机 GPU `RSL-RL`（`~7,958 steps/s`）相比 4-Worker CPU `Ray RLlib`（`1,387 steps/s`）具备 **5.74×** 采样吞吐优势。
+7. **从“控制补丁”到“策略对称治本”闭环（`10_parkour_sym_v2`）**：引入 `rsl_rl` 原生 `symmetry_cfg`（含 `gait_clock` 半周期 π 翻转、`D435i 4×6` 行翻转与 `TensorDict` 2× 增强），结合两阶段直桥课程精修（`v2.1 ck250`）实现 **`82.5%` 绝对镜像左右转向**与 **`76.7±8.5%` 复合全桥双推通关率（`P2=91.7%`, `EdgeFall=0.0`）**，并在实景视频中无跌倒冲线 `X=11.48m`（正面硬扛 `95N` 与 `94N` 双飞球冲击）。
 
 ---
 
@@ -94,12 +107,17 @@ flowchart LR
 │   ├── envs/        # G1 / T1 MuJoCo Sim-to-Sim 抗扰验证考场
 │   ├── assets/      # Unitree G1 与 Booster T1 官方 URDF / MJCF 资产
 │   └── core/        # ONNX 推理校验器与基线核心接口
-├── algorithms/      # 00~08 九个完全自包含的算法实验舱（含蒸馏、非对称PPO、C++安全护盾与极限地形跑酷）
-├── tools/           # GPU Guard、LaTeX 榜单导出与 MuJoCo 对比录屏工具
-└── docs/            # media/ 对比视频与 wiki/ 全周期科研台账（INDEX/TIMELINE/PITFALLS/LESSONS）
+├── algorithms/      # 00~10 十一个完全自包含的算法实验舱（含蒸馏、非对称PPO、C++安全护盾、跑酷、异步大小脑与对称版直桥楼梯 v2.1）
+├── tools/           # GPU Guard、LaTeX 榜单导出、中文水印与 MuJoCo 对比录屏工具
+└── docs/            # media/ 对比视频（新视频遵循中文命名规范）与 wiki/ 全周期科研台账
 ```
 
 ```bash
+# -1. 复现对称版直桥楼梯 v2.1 体检、复合热切换盲测与中文命名对比视频
+bash tools/run_in_sim.sh algorithms/10_parkour_sym_v2/test_symmetry_unit.py
+bash tools/run_in_sim.sh algorithms/10_parkour_sym_v2/eval_sym_v2_vs_08.py --trials 20 --seeds 42 43 44
+MUJOCO_GL=glfw bash tools/run_in_sim.sh algorithms/10_parkour_sym_v2/render_v21_composite_zh.py
+
 # 0. 运行极限高楼梯 + 深坑梅花桩双赛道 blind eval 与 9s 对比视频
 bash algorithms/08_extreme_terrain_parkour/run_eval.sh --asym_run_id run_parkour_asym_1500 --distill_run_id run_parkour_distill --trials 30 --seeds 42 43 44
 MUJOCO_GL=glfw bash tools/run_in_sim.sh algorithms/08_extreme_terrain_parkour/render_parkour_video.py --asym_run_id run_parkour_asym_1500 --distill_run_id run_parkour_distill
